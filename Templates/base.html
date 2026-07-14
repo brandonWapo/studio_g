@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>{% block titulo %}Studio G{% endblock %}</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/static.css') }}"
+    >
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Menú lateral -->
+        <aside class="sidebar">
+
+            <div class="marca">
+                <div class="marca-logo">
+                    SG
+                </div>
+
+                <div class="marca-texto">
+                    <h1>Studio G</h1>
+                    <span>Punto de venta</span>
+                </div>
+            </div>
+
+            <nav class="menu">
+
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="menu-enlace activo"
+                >
+                    <span class="menu-icono">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#" class="menu-enlace">
+                    <span class="menu-icono">▣</span>
+                    <span>Punto de venta</span>
+                </a>
+
+                <a href="#" class="menu-enlace">
+                    <span class="menu-icono">▦</span>
+                    <span>Productos</span>
+                </a>
+
+                <a href="#" class="menu-enlace">
+                    <span class="menu-icono">✂</span>
+                    <span>Servicios</span>
+                </a>
+
+                <a href="#" class="menu-enlace">
+                    <span class="menu-icono">□</span>
+                    <span>Inventario</span>
+                </a>
+
+                <a href="#" class="menu-enlace">
+                    <span class="menu-icono">♙</span>
+                    <span>Clientes</span>
+                </a>
+
+                <a href="#" class="menu-enlace">
+                    <span class="menu-icono">▤</span>
+                    <span>Citas</span>
+                </a>
+
+                <a href="#" class="menu-enlace">
+                    <span class="menu-icono">$</span>
+                    <span>Ventas</span>
+                </a>
+
+                <a href="#" class="menu-enlace">
+                    <span class="menu-icono">↗</span>
+                    <span>Reportes</span>
+                </a>
+
+                <a href="#" class="menu-enlace">
+                    <span class="menu-icono">⚙</span>
+                    <span>Configuración</span>
+                </a>
+
+            </nav>
+
+            <div class="usuario-sidebar">
+                <div class="usuario-avatar">
+                    A
+                </div>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <span>Sesión activa</span>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Contenido derecho -->
+        <div class="contenido-app">
+
+            <header class="barra-superior">
+
+                <div>
+                    <p class="texto-secundario">
+                        Sistema administrativo
+                    </p>
+
+                    <h2>
+                        {% block encabezado %}Dashboard{% endblock %}
+                    </h2>
+                </div>
+
+                <div class="acciones-superiores">
+
+                    <button
+                        type="button"
+                        class="boton-icono"
+                        aria-label="Notificaciones"
+                    >
+                        🔔
+                    </button>
+
+                    <button
+                        type="button"
+                        class="boton-venta"
+                    >
+                        + Nueva venta
+                    </button>
+
+                </div>
+
+            </header>
+
+            <main class="contenido-principal">
+
+                {% block contenido %}
+                {% endblock %}
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

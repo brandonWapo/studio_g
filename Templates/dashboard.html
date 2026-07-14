@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+
+
+{% block titulo %}
+Dashboard | Studio G
+{% endblock %}
+
+
+{% block encabezado %}
+Dashboard
+{% endblock %}
+
+
+{% block contenido %}
+
+<section class="bienvenida-dashboard">
+
+    <div>
+        <p class="etiqueta-dashboard">
+            RESUMEN GENERAL
+        </p>
+
+        <h3>Bienvenido a Studio G</h3>
+
+        <p>
+            Consulta las ventas, servicios, productos e inventario
+            del negocio desde un solo lugar.
+        </p>
+    </div>
+
+    <div class="fecha-dashboard">
+        Hoy
+    </div>
+
+</section>
+
+
+<section class="tarjetas-estadisticas">
+
+    <article class="tarjeta-estadistica">
+
+        <div class="tarjeta-icono">
+            $
+        </div>
+
+        <div class="tarjeta-informacion">
+            <span>Ventas de hoy</span>
+            <strong>$0.00</strong>
+            <small>Sin ventas registradas</small>
+        </div>
+
+    </article>
+
+
+    <article class="tarjeta-estadistica">
+
+        <div class="tarjeta-icono">
+            ▣
+        </div>
+
+        <div class="tarjeta-informacion">
+            <span>Productos vendidos</span>
+            <strong>0</strong>
+            <small>Productos físicos</small>
+        </div>
+
+    </article>
+
+
+    <article class="tarjeta-estadistica">
+
+        <div class="tarjeta-icono">
+            ✂
+        </div>
+
+        <div class="tarjeta-informacion">
+            <span>Servicios realizados</span>
+            <strong>0</strong>
+            <small>Barbería y tatuajes</small>
+        </div>
+
+    </article>
+
+
+    <article class="tarjeta-estadistica">
+
+        <div class="tarjeta-icono">
+            ▤
+        </div>
+
+        <div class="tarjeta-informacion">
+            <span>Citas pendientes</span>
+            <strong>0</strong>
+            <small>Próximas reservaciones</small>
+        </div>
+
+    </article>
+
+</section>
+
+
+<section class="paneles-dashboard">
+
+    <article class="panel panel-grande">
+
+        <div class="panel-encabezado">
+
+            <div>
+                <h3>Ventas recientes</h3>
+                <p>Últimos movimientos registrados</p>
+            </div>
+
+            <a href="#">
+                Ver todas
+            </a>
+
+        </div>
+
+        <div class="tabla-contenedor">
+
+            <table class="tabla-dashboard">
+
+                <thead>
+                    <tr>
+                        <th>Folio</th>
+                        <th>Cliente</th>
+                        <th>Tipo</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr class="fila-vacia">
+                        <td colspan="5">
+
+                            <div class="estado-vacio">
+
+                                <div class="estado-vacio-icono">
+                                    ▣
+                                </div>
+
+                                <strong>
+                                    No hay ventas registradas
+                                </strong>
+
+                                <p>
+                                    Las nuevas ventas aparecerán aquí.
+                                </p>
+
+                            </div>
+
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </article>
+
+
+    <article class="panel panel-lateral">
+
+        <div class="panel-encabezado">
+
+            <div>
+                <h3>Inventario</h3>
+                <p>Estado actual</p>
+            </div>
+
+        </div>
+
+        <div class="resumen-inventario">
+
+            <div class="inventario-item">
+
+                <div>
+                    <span>Productos registrados</span>
+                    <strong>0</strong>
+                </div>
+
+                <div class="indicador normal"></div>
+
+            </div>
+
+
+            <div class="inventario-item">
+
+                <div>
+                    <span>Stock bajo</span>
+                    <strong>0</strong>
+                </div>
+
+                <div class="indicador advertencia"></div>
+
+            </div>
+
+
+            <div class="inventario-item">
+
+                <div>
+                    <span>Productos agotados</span>
+                    <strong>0</strong>
+                </div>
+
+                <div class="indicador peligro"></div>
+
+            </div>
+
+        </div>
+
+        <button type="button" class="boton-secundario">
+            Revisar inventario
+        </button>
+
+    </article>
+
+</section>
+
+
+<section class="accesos-rapidos">
+
+    <div class="seccion-titulo">
+        <h3>Accesos rápidos</h3>
+        <p>Funciones principales del sistema</p>
+    </div>
+
+    <div class="accesos-grid">
+
+        <a href="#" class="acceso-tarjeta">
+            <span class="acceso-icono">+</span>
+
+            <div>
+                <strong>Registrar producto</strong>
+                <p>Agrega ropa o productos de barbería.</p>
+            </div>
+        </a>
+
+
+        <a href="#" class="acceso-tarjeta">
+            <span class="acceso-icono">✂</span>
+
+            <div>
+                <strong>Registrar servicio</strong>
+                <p>Agrega cortes, barba o tatuajes.</p>
+            </div>
+        </a>
+
+
+        <a href="#" class="acceso-tarjeta">
+            <span class="acceso-icono">♙</span>
+
+            <div>
+                <strong>Nuevo cliente</strong>
+                <p>Registra información de un cliente.</p>
+            </div>
+        </a>
+
+
+        <a href="#" class="acceso-tarjeta">
+            <span class="acceso-icono">▤</span>
+
+            <div>
+                <strong>Agendar cita</strong>
+                <p>Programa un servicio para una fecha.</p>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
