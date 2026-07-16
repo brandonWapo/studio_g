@@ -3,29 +3,52 @@
 ========================================================= */
 
 :root {
-    --fondo: #f4f5f7;
-    --superficie: #ffffff;
-    --sidebar: #101722;
-    --sidebar-secundario: #182231;
+    /* Fondos principales */
+    --fondo: #0d0d0d;
+    --superficie: #161616;
+    --superficie-secundaria: #1d1d1d;
 
-    --texto: #162033;
-    --texto-secundario: #6b7280;
-    --texto-claro: #ffffff;
+    /* Navegación */
+    --sidebar: #080808;
+    --sidebar-secundario: #171717;
 
-    --morado: #7c3aed;
-    --morado-claro: #ede9fe;
-    --morado-hover: #6d28d9;
+    /* Textos */
+    --texto: #f1ede6;
+    --texto-secundario: #9d978f;
+    --texto-claro: #f8f5ef;
+    --texto-oscuro: #111111;
 
-    --borde: #e5e7eb;
+    /*
+       Variables de compatibilidad.
+       Conservamos temporalmente sus nombres para no romper
+       los componentes que ya utilizan --morado.
+    */
+    --morado: #b58a61;
+    --morado-claro: rgba(181, 138, 97, 0.14);
+    --morado-hover: #c99b70;
 
-    --verde: #16a34a;
-    --amarillo: #f59e0b;
-    --rojo: #dc2626;
+    /* Estructura */
+    --borde: #2b2b2b;
+    --borde-claro: #393939;
 
+    /* Estados */
+    --verde: #5f8a66;
+    --amarillo: #c28d3f;
+    --rojo: #a7483f;
+
+    /* Sombras */
     --sombra:
-        0 10px 30px rgba(15, 23, 42, 0.06);
+        0 18px 45px rgba(0, 0, 0, 0.22);
 
-    --radio: 16px;
+    --sombra-suave:
+        0 10px 30px rgba(0, 0, 0, 0.14);
+
+    /* Bordes */
+    --radio: 6px;
+    --radio-pequeno: 3px;
+
+    /* Movimiento */
+    --transicion: 180ms ease;
 }
 
 
@@ -45,14 +68,36 @@ html {
 
 body {
     min-height: 100vh;
+
     font-family:
-        Inter,
+        "Inter",
         Arial,
         Helvetica,
         sans-serif;
 
+    font-size: 14px;
+    line-height: 1.5;
+
     background-color: var(--fondo);
     color: var(--texto);
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family:
+        "Oswald",
+        Arial,
+        sans-serif;
+
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
 }
 
 button,
@@ -883,6 +928,399 @@ button {
     color: #991b1b;
     background-color: #fee2e2;
 }   
+
+/* =========================================================
+   MIGRACIÓN VISUAL URBANA
+   Este bloque será integrado posteriormente en cada sección.
+========================================================= */
+
+/* Estructura general */
+
+.contenido-app {
+    background-color: var(--fondo);
+}
+
+.contenido-principal {
+    background-color: var(--fondo);
+}
+
+
+/* Barra superior */
+
+.barra-superior {
+    background-color: #101010;
+    border-bottom-color: var(--borde);
+}
+
+.barra-superior h2 {
+    color: var(--texto-claro);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.texto-secundario {
+    color: var(--morado);
+}
+
+
+/* Marca y navegación */
+
+.marca-logo {
+    color: var(--texto-oscuro);
+    background-color: var(--morado);
+    border-radius: var(--radio-pequeno);
+}
+
+.marca-texto h1 {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.menu-enlace {
+    border-radius: var(--radio-pequeno);
+
+    transition:
+        background-color var(--transicion),
+        color var(--transicion),
+        border-color var(--transicion);
+}
+
+.menu-enlace:hover {
+    transform: none;
+}
+
+.menu-enlace.activo {
+    color: var(--texto-claro);
+    background-color: var(--sidebar-secundario);
+    border-left: 3px solid var(--morado);
+}
+
+.usuario-sidebar {
+    background-color: #111111;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+}
+
+.usuario-avatar {
+    color: var(--texto-oscuro);
+    background-color: var(--morado);
+}
+
+
+/* Botones superiores */
+
+.boton-icono {
+    color: var(--texto-claro);
+    background-color: #171717;
+    border-color: var(--borde);
+    border-radius: var(--radio);
+}
+
+.boton-venta,
+.boton-primario {
+    color: var(--texto-oscuro);
+    background-color: var(--morado);
+    border-radius: var(--radio-pequeno);
+
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    transition:
+        background-color var(--transicion),
+        color var(--transicion),
+        border-color var(--transicion);
+}
+
+.boton-venta:hover,
+.boton-primario:hover {
+    color: var(--texto-oscuro);
+    background-color: var(--morado-hover);
+    transform: none;
+}
+
+
+/* Hero temporal */
+
+.bienvenida-dashboard {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            120deg,
+            #101010 0%,
+            #1c1815 55%,
+            #25201b 100%
+        );
+
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--morado);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.bienvenida-dashboard::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 38%;
+    height: 100%;
+
+    content: "";
+
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 9px,
+            rgba(255, 255, 255, 0.018) 9px,
+            rgba(255, 255, 255, 0.018) 10px
+        );
+
+    pointer-events: none;
+}
+
+.bienvenida-dashboard > * {
+    position: relative;
+    z-index: 1;
+}
+
+.etiqueta-dashboard {
+    color: var(--morado);
+}
+
+.bienvenida-dashboard h3 {
+    color: var(--texto-claro);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.bienvenida-dashboard p {
+    color: #bbb5ad;
+}
+
+.fecha-dashboard {
+    color: var(--texto-claro);
+    background-color: rgba(0, 0, 0, 0.28);
+    border-color: rgba(181, 138, 97, 0.38);
+    border-radius: var(--radio-pequeno);
+}
+
+
+/* Tarjetas y paneles */
+
+.tarjeta-estadistica,
+.panel,
+.acceso-tarjeta {
+    background-color: var(--superficie);
+    border-color: var(--borde);
+    border-radius: var(--radio);
+    box-shadow: none;
+}
+
+.tarjeta-estadistica {
+    border-top: 2px solid var(--morado);
+
+    transition:
+        background-color var(--transicion),
+        border-color var(--transicion);
+}
+
+.tarjeta-estadistica:hover {
+    background-color: var(--superficie-secundaria);
+    transform: none;
+    box-shadow: none;
+}
+
+.tarjeta-icono,
+.acceso-icono,
+.estado-vacio-icono {
+    color: var(--morado);
+    background-color: var(--morado-claro);
+    border: 1px solid rgba(181, 138, 97, 0.22);
+    border-radius: var(--radio-pequeno);
+}
+
+.tarjeta-informacion strong,
+.inventario-item strong {
+    font-family:
+        "Oswald",
+        Arial,
+        sans-serif;
+
+    color: var(--texto-claro);
+    letter-spacing: 0.02em;
+}
+
+.tarjeta-informacion span,
+.tarjeta-informacion small,
+.panel-encabezado p,
+.seccion-titulo p,
+.acceso-tarjeta p,
+.inventario-item span {
+    color: var(--texto-secundario);
+}
+
+
+/* Paneles */
+
+.panel-encabezado {
+    border-bottom-color: var(--borde);
+}
+
+.panel-encabezado h3,
+.seccion-titulo h3,
+.acceso-tarjeta strong {
+    color: var(--texto-claro);
+}
+
+.panel-encabezado a {
+    color: var(--morado);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+
+/* Tablas */
+
+.tabla-dashboard th {
+    color: #b9b2a9;
+    background-color: #111111;
+    border-bottom-color: var(--borde);
+
+    font-family:
+        "Oswald",
+        Arial,
+        sans-serif;
+
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+.tabla-dashboard td {
+    color: var(--texto);
+    border-bottom-color: var(--borde);
+}
+
+.tabla-dashboard tbody tr:not(.fila-vacia) {
+    transition: background-color var(--transicion);
+}
+
+.tabla-dashboard tbody tr:not(.fila-vacia):hover {
+    background-color: #1b1b1b;
+}
+
+.estado-vacio strong {
+    color: var(--texto-claro);
+}
+
+.estado-vacio p {
+    color: var(--texto-secundario);
+}
+
+
+/* Inventario */
+
+.inventario-item {
+    border-bottom-color: var(--borde);
+}
+
+.boton-secundario {
+    color: var(--morado);
+    background-color: transparent;
+    border: 1px solid rgba(181, 138, 97, 0.42);
+    border-radius: var(--radio-pequeno);
+
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    cursor: pointer;
+
+    transition:
+        color var(--transicion),
+        background-color var(--transicion),
+        border-color var(--transicion);
+}
+
+.boton-secundario:hover {
+    color: var(--texto-oscuro);
+    background-color: var(--morado);
+    border-color: var(--morado);
+}
+
+
+/* Accesos rápidos */
+
+.acceso-tarjeta {
+    transition:
+        background-color var(--transicion),
+        border-color var(--transicion);
+}
+
+.acceso-tarjeta:hover {
+    background-color: var(--superficie-secundaria);
+    border-color: rgba(181, 138, 97, 0.5);
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* Formularios y módulos */
+
+.cabecera-modulo {
+    background-color: #111111;
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--morado);
+    border-radius: var(--radio);
+    box-shadow: none;
+}
+
+.cabecera-modulo h3 {
+    color: var(--texto-claro);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.cabecera-modulo > div > p:last-child {
+    color: var(--texto-secundario);
+}
+
+.campo-formulario label {
+    color: var(--texto);
+}
+
+.campo-formulario input,
+.campo-formulario select,
+.campo-formulario textarea {
+    color: var(--texto);
+    background-color: #101010;
+    border-color: var(--borde);
+    border-radius: var(--radio-pequeno);
+}
+
+.campo-formulario input::placeholder,
+.campo-formulario textarea::placeholder {
+    color: #716d67;
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus,
+.campo-formulario textarea:focus {
+    border-color: var(--morado);
+    box-shadow: 0 0 0 2px rgba(181, 138, 97, 0.12);
+}
+
+.etiqueta-tipo {
+    color: var(--morado);
+    background-color: var(--morado-claro);
+    border: 1px solid rgba(181, 138, 97, 0.22);
+    border-radius: var(--radio-pequeno);
+}
+
+.estado {
+    border-radius: var(--radio-pequeno);
+}
 
 /* =========================================================
    DISEÑO ADAPTABLE
