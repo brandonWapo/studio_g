@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+
+
+{% block titulo %}
+Categorías | Famous Studio G
+{% endblock %}
+
+
+{% block encabezado %}
+Categorías
+{% endblock %}
+
+
+{% block contenido %}
+
+<!-- =====================================================
+     ENCABEZADO DEL MÓDULO
+====================================================== -->
+<section class="cabecera-modulo">
+
+    <div>
+        <p class="etiqueta-dashboard">
+            ORGANIZACIÓN DEL CATÁLOGO
+        </p>
+
+        <h3>Administración de categorías</h3>
+
+        <p>
+            Organiza las categorías de ropa, productos de barbería,
+            servicios y tatuajes disponibles en Famous Studio G.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MENSAJES DE ÉXITO O ERROR
+====================================================== -->
+{% with mensajes = get_flashed_messages(with_categories=true) %}
+
+    {% if mensajes %}
+
+        <div class="mensajes-contenedor">
+
+            {% for tipo_mensaje, mensaje in mensajes %}
+
+                <div class="mensaje mensaje-{{ tipo_mensaje }}">
+                    {{ mensaje }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+{% endwith %}
+
+
+<!-- =====================================================
+     FORMULARIO Y LISTADO
+====================================================== -->
+<section class="modulo-grid">
+
+    <!-- Formulario -->
+    <article class="panel formulario-panel">
+
+        <div class="panel-encabezado">
+
+            <div>
+                <h3>Nueva categoría</h3>
+
+                <p>
+                    Registra una categoría para productos o servicios.
+                </p>
+            </div>
+
+        </div>
+
+
+        <form
+            action="{{ url_for('categorias.lista') }}"
+            method="POST"
+            class="formulario"
+        >
+
+            <!-- Nombre -->
+            <div class="campo-formulario">
+
+                <label for="nombre">
+                    Nombre de la categoría
+                </label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    maxlength="100"
+                    placeholder="Ejemplo: Ropa urbana"
+                    autocomplete="off"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Tipo -->
+            <div class="campo-formulario">
+
+                <label for="tipo">
+                    Tipo de categoría
+                </label>
+
+                <select
+                    id="tipo"
+                    name="tipo"
+                    required
+                >
+
+                    <option value="">
+                        Selecciona una opción
+                    </option>
+
+                    <option value="producto">
+                        Producto
+                    </option>
+
+                    <option value="servicio">
+                        Servicio
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Descripción -->
+            <div class="campo-formulario">
+
+                <label for="descripcion">
+                    Descripción
+                </label>
+
+                <textarea
+                    id="descripcion"
+                    name="descripcion"
+                    rows="5"
+                    maxlength="300"
+                    placeholder="Describe brevemente qué elementos pertenecen a esta categoría."
+                ></textarea>
+
+            </div>
+
+
+            <!-- Botón -->
+            <button
+                type="submit"
+                class="boton-primario ancho-completo"
+            >
+                Registrar categoría
+            </button>
+
+        </form>
+
+    </article>
+
+
+    <!-- Listado -->
+    <article class="panel listado-panel">
+
+        <div class="panel-encabezado">
+
+            <div>
+                <h3>Categorías registradas</h3>
+
+                <p>
+                    Total registrado: {{ categorias|length }}
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="tabla-contenedor">
+
+            <table class="tabla-dashboard">
+
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for categoria in categorias %}
+
+                        <tr>
+
+                            <!-- Nombre -->
+                            <td>
+                                <strong>
+                                    {{ categoria["nombre"] }}
+                                </strong>
+                            </td>
+
+
+                            <!-- Tipo -->
+                            <td>
+
+                                <span class="etiqueta-tipo">
+                                    {{ categoria["tipo"]|capitalize }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- Descripción -->
+                            <td>
+
+                                {% if categoria["descripcion"] %}
+
+                                    {{ categoria["descripcion"] }}
+
+                                {% else %}
+
+                                    <span class="texto-sin-datos">
+                                        Sin descripción
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Estado -->
+                            <td>
+
+                                {% if categoria["activo"] == 1 %}
+
+                                    <span class="estado estado-activo">
+                                        Activa
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="estado estado-inactivo">
+                                        Inactiva
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+
+                    {% else %}
+
+                        <!-- Se muestra cuando no existen categorías -->
+                        <tr class="fila-vacia">
+
+                            <td colspan="4">
+
+                                <div class="estado-vacio">
+
+                                    <div class="estado-vacio-icono">
+                                        +
+                                    </div>
+
+                                    <strong>
+                                        No hay categorías registradas
+                                    </strong>
+
+                                    <p>
+                                        Utiliza el formulario para registrar
+                                        la primera categoría de  Famous Studio G.
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </article>
+
+</section>
+
+{% endblock %}

@@ -2,7 +2,7 @@
 
 
 {% block titulo %}
-Dashboard | Studio G
+Dashboard | Famous Studio G
 {% endblock %}
 
 
@@ -13,23 +13,65 @@ Dashboard
 
 {% block contenido %}
 
-<section class="bienvenida-dashboard">
+<!-- =====================================================
+     HERO PRINCIPAL
+====================================================== -->
+<section class="hero-dashboard">
 
-    <div>
-        <p class="etiqueta-dashboard">
-            RESUMEN GENERAL
+    <div class="hero-dashboard-contenido">
+
+        <p class="hero-kicker">
+            Barber · Ink · Streetwear 
         </p>
 
-        <h3>Bienvenido a Studio G</h3>
+        <h3 class="hero-titulo">
 
-        <p>
-            Consulta las ventas, servicios, productos e inventario
-            del negocio desde un solo lugar.
+            <span class="hero-titulo-contorno">
+                Famous
+            </span>
+
+            <span class="hero-titulo-solido">
+                Studio G
+            </span>
+
+        </h3>
+
+        <p class="hero-descripcion">
+            Controla ventas, citas, servicios e inventario
+            desde el centro operativo de Famous Studio G.
         </p>
+
+        <div class="hero-acciones">
+
+            <button
+                type="button"
+                class="hero-boton hero-boton-principal"
+            >
+                Nueva venta
+            </button>
+
+            <button
+                type="button"
+                class="hero-boton hero-boton-secundario"
+            >
+                Agendar cita
+            </button>
+
+        </div>
+
     </div>
 
-    <div class="fecha-dashboard">
-        Hoy
+
+    <div class="hero-meta" aria-hidden="true">
+
+        <span>
+            Control local
+        </span>
+
+        <strong>
+            Barber / Tattoo
+        </strong>
+
     </div>
 
 </section>

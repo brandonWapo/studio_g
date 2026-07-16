@@ -8,7 +8,8 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>{% block titulo %}Studio G{% endblock %}</title>
+    <title>{% block titulo %}Famous Studio G{% endblock %}</title>
+
     <!-- Tipografías de Studio G -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,107 +29,289 @@
 
     <div class="app">
 
-        <!-- Menú lateral -->
+        <!-- =====================================================
+             MENÚ LATERAL
+        ====================================================== -->
         <aside class="sidebar">
 
+            <!-- Identidad -->
             <div class="marca">
-                <div class="marca-logo">
+
+                <div class="marca-logo" aria-hidden="true">
                     SG
                 </div>
 
                 <div class="marca-texto">
-                    <h1>Studio G</h1>
-                    <span>Punto de venta</span>
+                    <span class="marca-kicker">
+                        Barber · Ink
+                    </span>
+
+                    <h1>Famous Studio G</h1>
+
+                    <span class="marca-subtitulo">
+                        Streetwear & Management
+                    </span>
                 </div>
+
             </div>
 
-            <nav class="menu">
 
+            <!-- Navegación -->
+            <nav class="menu" aria-label="Navegación principal">
+
+                <span class="menu-titulo">
+                    Operación
+                </span>
+
+                <!-- Dashboard -->
                 <a
                     href="{{ url_for('dashboard') }}"
-                    class="menu-enlace activo"
+                    class="menu-enlace {% if request.endpoint == 'dashboard' %}activo{% endif %}"
+                    {% if request.endpoint == 'dashboard' %}
+                        aria-current="page"
+                    {% endif %}
                 >
-                    <span class="menu-icono">⌂</span>
+                    <span class="menu-icono" aria-hidden="true">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <path d="M3 3h7v7H3z"></path>
+                            <path d="M14 3h7v7h-7z"></path>
+                            <path d="M3 14h7v7H3z"></path>
+                            <path d="M14 14h7v7h-7z"></path>
+                        </svg>
+                    </span>
+
                     <span>Dashboard</span>
                 </a>
 
+
+                <!-- Punto de venta -->
                 <a href="#" class="menu-enlace">
-                    <span class="menu-icono">▣</span>
+                    <span class="menu-icono" aria-hidden="true">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <path d="M4 7h16v13H4z"></path>
+                            <path d="M7 4h10l2 3H5z"></path>
+                            <path d="M8 11h8"></path>
+                            <path d="M8 15h3"></path>
+                        </svg>
+                    </span>
+
                     <span>Punto de venta</span>
                 </a>
 
-                <a href="#" class="menu-enlace">
-                    <span class="menu-icono">▦</span>
-                    <span>Productos</span>
-                </a>
-                
-                <a
-                    href="{{ url_for('categorias.lista') }}"
-                    class="menu-enlace"
+                <!-- Categorías -->
+                <a href="{{ url_for('categorias.lista') }}"
+                    class="menu-enlace {% if request.blueprint == 'categorias' %}activo{% endif %}"
+                    {% if request.blueprint == 'categorias' %}
+                    aria-current="page"
+                    {% endif %}
                 >
-                    <span class="menu-icono">◇</span>
+                     <span class="menu-icono" aria-hidden="true">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <path d="M4 4h6v6H4z"></path>
+                            <path d="M14 4h6v6h-6z"></path>
+                            <path d="M4 14h6v6H4z"></path>
+                            <path d="M14 14h6v6h-6z"></path>
+                        </svg>
+                    </span>
+
                     <span>Categorías</span>
                 </a>
 
 
+                <!-- Productos -->
                 <a href="#" class="menu-enlace">
-                    <span class="menu-icono">✂</span>
+                    <span class="menu-icono" aria-hidden="true">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <path d="M4 7l8-4 8 4-8 4z"></path>
+                            <path d="M4 7v10l8 4 8-4V7"></path>
+                            <path d="M12 11v10"></path>
+                        </svg>
+                    </span>
+
+                    <span>Productos</span>
+                </a>
+
+
+                <!-- Servicios -->
+                <a href="#" class="menu-enlace">
+                    <span class="menu-icono" aria-hidden="true">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <circle cx="6" cy="7" r="3"></circle>
+                            <circle cx="6" cy="17" r="3"></circle>
+                            <path d="M8.5 8.5L20 20"></path>
+                            <path d="M8.5 15.5L20 4"></path>
+                        </svg>
+                    </span>
+
                     <span>Servicios</span>
                 </a>
 
+
+                <!-- Inventario -->
                 <a href="#" class="menu-enlace">
-                    <span class="menu-icono">□</span>
+                    <span class="menu-icono" aria-hidden="true">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <path d="M4 5h16v4H4z"></path>
+                            <path d="M5 9h14v11H5z"></path>
+                            <path d="M9 13h6"></path>
+                        </svg>
+                    </span>
+
                     <span>Inventario</span>
                 </a>
 
+
+                <span class="menu-titulo menu-titulo-separado">
+                    Gestión
+                </span>
+
+
+                <!-- Clientes -->
                 <a href="#" class="menu-enlace">
-                    <span class="menu-icono">♙</span>
+                    <span class="menu-icono" aria-hidden="true">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"></path>
+                        </svg>
+                    </span>
+
                     <span>Clientes</span>
                 </a>
 
+
+                <!-- Citas -->
                 <a href="#" class="menu-enlace">
-                    <span class="menu-icono">▤</span>
+                    <span class="menu-icono" aria-hidden="true">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <path d="M4 6h16v14H4z"></path>
+                            <path d="M8 3v6"></path>
+                            <path d="M16 3v6"></path>
+                            <path d="M4 10h16"></path>
+                        </svg>
+                    </span>
+
                     <span>Citas</span>
                 </a>
 
+
+                <!-- Ventas -->
                 <a href="#" class="menu-enlace">
-                    <span class="menu-icono">$</span>
+                    <span class="menu-icono" aria-hidden="true">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <path d="M12 2v20"></path>
+                            <path d="M17 6.5c-1-1-2.5-1.5-5-1.5-3 0-5 1.5-5 4s2 3.5 5 4 5 1.5 5 4-2 4-5 4c-2.5 0-4-.5-5-1.5"></path>
+                        </svg>
+                    </span>
+
                     <span>Ventas</span>
                 </a>
 
+
+                <!-- Reportes -->
                 <a href="#" class="menu-enlace">
-                    <span class="menu-icono">↗</span>
+                    <span class="menu-icono" aria-hidden="true">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <path d="M4 20V10"></path>
+                            <path d="M10 20V4"></path>
+                            <path d="M16 20v-7"></path>
+                            <path d="M22 20H2"></path>
+                        </svg>
+                    </span>
+
                     <span>Reportes</span>
                 </a>
 
+
+                <!-- Configuración -->
                 <a href="#" class="menu-enlace">
-                    <span class="menu-icono">⚙</span>
+                    <span class="menu-icono" aria-hidden="true">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.8 1.8 0 0 0 .4 2l.1.1-2.8 2.8-.1-.1a1.8 1.8 0 0 0-2-.4 1.8 1.8 0 0 0-1.1 1.6V21H10v-.1a1.8 1.8 0 0 0-1.1-1.6 1.8 1.8 0 0 0-2 .4l-.1.1L4 17l.1-.1a1.8 1.8 0 0 0 .4-2A1.8 1.8 0 0 0 3 13.8H3V10h.1a1.8 1.8 0 0 0 1.6-1.1 1.8 1.8 0 0 0-.4-2l-.1-.1L7 4l.1.1a1.8 1.8 0 0 0 2 .4A1.8 1.8 0 0 0 10.2 3V3H14v.1a1.8 1.8 0 0 0 1.1 1.6 1.8 1.8 0 0 0 2-.4l.1-.1L20 7l-.1.1a1.8 1.8 0 0 0-.4 2 1.8 1.8 0 0 0 1.6 1.1h.1V14h-.1a1.8 1.8 0 0 0-1.7 1z"></path>
+                        </svg>
+                    </span>
+
                     <span>Configuración</span>
                 </a>
 
             </nav>
 
+
+            <!-- Usuario -->
             <div class="usuario-sidebar">
+
                 <div class="usuario-avatar">
                     A
                 </div>
 
-                <div>
+                <div class="usuario-informacion">
                     <strong>Administrador</strong>
-                    <span>Sesión activa</span>
+
+                    <span>
+                        <i class="usuario-estado"></i>
+                        Sesión activa
+                    </span>
                 </div>
+
             </div>
 
         </aside>
 
-        <!-- Contenido derecho -->
+
+        <!-- =====================================================
+             CONTENIDO DERECHO
+        ====================================================== -->
         <div class="contenido-app">
 
             <header class="barra-superior">
 
-                <div>
+                <div class="topbar-identidad">
                     <p class="texto-secundario">
-                        Sistema administrativo
+                        Famous Studio G / Control Center
                     </p>
 
                     <h2>
@@ -136,26 +319,54 @@
                     </h2>
                 </div>
 
+
                 <div class="acciones-superiores">
+
+                    <div class="estado-local">
+                        <span class="estado-local-punto"></span>
+                        Sistema local
+                    </div>
+
 
                     <button
                         type="button"
                         class="boton-icono"
-                        aria-label="Notificaciones"
+                        aria-label="Ver notificaciones"
+                        title="Notificaciones"
                     >
-                        🔔
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            aria-hidden="true"
+                        >
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                            <path d="M10 21h4"></path>
+                        </svg>
                     </button>
+
 
                     <button
                         type="button"
                         class="boton-venta"
                     >
-                        + Nueva venta
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 5v14"></path>
+                            <path d="M5 12h14"></path>
+                        </svg>
+
+                        <span>Nueva venta</span>
                     </button>
 
                 </div>
 
             </header>
+
 
             <main class="contenido-principal">
 
